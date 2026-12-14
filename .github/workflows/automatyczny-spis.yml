@@ -1,0 +1,153 @@
+name: Automatyczny spis wykladow SEE
+
+on: [push, workflow_dispatch]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: see-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Pobierz repozytorium
+        uses: actions/checkout@v6
+      - name: Skonfiguruj GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Przygotuj pliki strony
+        run: |
+          mkdir -p _site
+          git archive HEAD | tar -x -C _site
+          rm -rf _site/.github _site/_site
+      - name: Wygeneruj spis tresci
+        run: |
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          from html import escape, unescape
+          from html.parser import HTMLParser
+          from datetime import date
+          from urllib.parse import quote, unquote
+          import re
+
+          root = Path('_site')
+          index = root / 'index.html'
+          page = index.read_text(encoding='utf-8')
+          subjects = {
+              'sanskryt': 'Sanskryt',
+              'wizualizacja': 'Twórcza Wizualizacja',
+              'anatomia': 'Anatomia i Fizjologia',
+              'psychologia': 'Psychologia komunikacji',
+              'tcm': 'Podstawy Medycyny Chińskiej',
+              'radiestezja': 'Radiestezja',
+              'feng-shui': 'Podstawy Feng Shui',
+          }
+
+          def plain(value):
+              return ' '.join(unescape(re.sub(r'<[^>]+>', ' ', value)).split())
+
+          def normal(value):
+              return ' '.join(value.casefold().split())
+
+          class Meta(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.data = {}
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == 'meta' and a.get('name', '').startswith('see-'):
+                      self.data[a['name']] = a.get('content', '').strip()
+
+          # Keep every existing entry, including external links and older lectures.
+          sections = {}
+          known = set()
+          for key in subjects:
+              pattern = rf'(<section\b[^>]*\bid="{re.escape(key)}"[^>]*>)(.*?)(</section>)'
+              match = re.search(pattern, page, re.S)
+              if not match:
+                  raise ValueError(f'Brak sekcji {key} w index.html')
+              items = re.findall(r'<li\b[^>]*>.*?</li>', match[2], re.S)
+              for item in items:
+                  href = re.search(r'\bhref="([^"]+)"', item)
+                  if href:
+                      known.add(unquote(unescape(href[1])).removeprefix('./'))
+              sections[key] = (pattern, items)
+
+          for file in sorted(root.glob('*.html')):
+              if file.name == 'index.html' or file.name in known:
+                  continue
+              text = file.read_text(encoding='utf-8')
+              parser = Meta()
+              parser.feed(text)
+              data = parser.data
+              if data:
+                  key = data.get('see-subject', '')
+                  when = data.get('see-date', '')
+                  topic = data.get('see-topic', '')
+                  semester = data.get('see-semester', '1')
+                  if semester != '1':
+                      raise ValueError(f'{file.name}: szablon obejmuje tylko semestr I')
+              else:
+                  # Also recognize the agreed visual header of new SEE lectures.
+                  header = re.search(r'<header\b[^>]*\bclass="[^"]*\blecture-header\b[^"]*"[^>]*>(.*?)</header>', text, re.S | re.I)
+                  if not header:
+                      print(f'Pominięto plik bez metadanych wykładu: {file.name}')
+                      continue
+                  h = header[1]
+                  if not re.search(r'\bSEMESTR\s+I\b', plain(h), re.I):
+                      raise ValueError(f'{file.name}: szablon obejmuje tylko semestr I')
+                  subject = re.search(r'<h1\b[^>]*>(.*?)</h1>', h, re.S | re.I)
+                  subtitle = re.search(r'<p\b[^>]*class="[^"]*\bsubtitle\b[^"]*"[^>]*>(.*?)</p>', h, re.S | re.I)
+                  day = re.search(r'<time\b[^>]*datetime="([^"]+)"', h, re.I)
+                  name = plain(subject[1]) if subject else ''
+                  key = next((k for k, v in subjects.items() if normal(v) == normal(name)), '')
+                  when = day[1] if day else ''
+                  topic = plain(subtitle[1]) if subtitle else ''
+              if key not in subjects or not topic or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', when):
+                  raise ValueError(f'{file.name}: niepełne lub nieznane metadane SEE')
+              day = date.fromisoformat(when)
+              href = escape(quote(file.name), quote=True)
+              item = (f'<li><a class="lecture" href="{href}">'
+                      f'<time datetime="{when}">{day:%d.%m.%Y}</time>'
+                      f'<span class="topic">{escape(topic)}</span>'
+                      '<span class="arrow" aria-hidden="true">›</span></a></li>')
+              sections[key][1].append(item)
+              known.add(file.name)
+              print(f'Dodano: {when} | {subjects[key]} | {topic}')
+
+          for key, (pattern, items) in sections.items():
+              if not items:
+                  continue
+              def item_date(item):
+                  match = re.search(r'\bdatetime="([^"]+)"', item)
+                  return match[1] if match else '9999'
+              items.sort(key=item_date)
+              new_list = '<ul>\n' + '\n'.join(items) + '\n</ul>'
+              def replace_section(match):
+                  body = match[2]
+                  if re.search(r'<ul\b[^>]*>.*?</ul>', body, re.S):
+                      body = re.sub(r'<ul\b[^>]*>.*?</ul>', lambda _: new_list, body, count=1, flags=re.S)
+                  else:
+                      body = re.sub(r'<p\b[^>]*class="pending"[^>]*>.*?</p>', '', body, flags=re.S)
+                      body += '\n' + new_list
+                  return match[1] + body + match[3]
+              page = re.sub(pattern, replace_section, page, count=1, flags=re.S)
+
+          index.write_text(page, encoding='utf-8')
+          print('Spis treści gotowy.')
+          PYTHON
+      - name: Przygotuj publikacje
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - name: Opublikuj strone
+        id: deployment
+        uses: actions/deploy-pages@v4
