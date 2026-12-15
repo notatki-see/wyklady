@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="see-subject" content="radiestezja">
+<meta name="see-date" content="2026-12-12">
+<meta name="see-topic" content="Wahadło – podstawy fizyczne, rodzaje, metody pracy i prawa radiestezji">
+<meta name="see-semester" content="1">
+<title>Radiestezja – wykład 3 · 12 grudnia 2026 | SEE Wrocław</title>
+<style>
+:root{--paper:#f7f4eb;--card:#fffdf7;--green:#36583e;--text:#343b32;--muted:#697366;--line:#deded0;--soft:#eef2e7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:16px/1.76 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{text-align:center;padding:46px 20px 34px;border-bottom:1px solid var(--line)}
+.eyebrow{letter-spacing:.17em;font-size:12px;font-weight:700;color:var(--green)}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--green);line-height:1.28}
+h1{font-size:clamp(38px,6vw,60px);margin:12px 0 7px;font-weight:500}
+.subtitle{font-family:Georgia,serif;font-size:clamp(20px,3vw,28px);max-width:780px;margin:0 auto 19px;color:var(--green);line-height:1.4}
+.meta{font-size:15px;margin:3px 0;color:var(--muted)}
+.badge{display:inline-block;margin:13px 0 12px;color:var(--green);font-weight:650;font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:3px 15px}
+button{background:var(--green);color:white;border:0;border-radius:8px;font:inherit;font-weight:600;cursor:pointer;padding:10px 20px}
+button:hover{background:#29482f}
+.layout{display:grid;grid-template-columns:258px minmax(0,1fr);gap:30px;max-width:1240px;margin:30px auto 50px;padding:0 24px;align-items:start}
+aside{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:22px;position:sticky;top:18px;max-height:calc(100vh - 36px);overflow:auto}
+.side-title{font-family:Georgia,serif;font-size:23px;color:var(--green);line-height:1.3}
+.side-meta{font-size:12px;color:var(--muted);margin:5px 0 16px}
+nav{border-top:1px solid var(--line);padding-top:15px;margin-top:12px}
+.nav-label{font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:750;margin:0 0 10px}
+a{color:var(--green);text-decoration:none}
+a:hover{text-decoration:underline}
+nav a{display:block;font-size:13px;line-height:1.45;margin:6px 0;padding:5px 7px}
+.current{background:var(--soft);border-radius:7px;font-weight:700}
+.back{display:block;border-top:1px solid var(--line);margin-top:16px;padding-top:13px;font-size:13px;font-weight:600}
+main{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:clamp(20px,4vw,47px);min-width:0}
+h2{font-size:28px;font-weight:500;margin:36px 0 15px;padding-bottom:9px;border-bottom:1px solid var(--line);scroll-margin-top:16px}
+h3{font-size:21px;margin:25px 0 10px}
+p{margin:0 0 14px} li{padding:3px 0} ul,ol{padding-left:25px;margin:10px 0 19px}
+strong{font-weight:700}
+blockquote{background:var(--soft);border-left:4px solid #879d77;margin:20px 0;padding:14px 18px;border-radius:0 8px 8px 0}
+blockquote p{margin:0}
+.intro{background:var(--soft);padding:16px 19px;border-radius:10px;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:17px 0;display:block;overflow-x:auto}
+td,th{border:1px solid var(--line);padding:8px 11px;text-align:left} th{background:var(--soft);color:var(--green)} tr:nth-child(even){background:#f8f8f0}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 35px}
+@media(max-width:850px){.layout{grid-template-columns:1fr;padding:0 12px;gap:15px;margin-top:15px}aside{position:static;max-height:none}header{padding:26px 14px 20px}h2{font-size:24px}}
+@media print{@page{size:A4;margin:16mm}body{background:white;color:#222;font-size:10.5pt;line-height:1.48}header{padding:0 0 12pt}h1{font-size:30pt}.subtitle{font-size:17pt}.layout{display:block;margin:0;padding:0;max-width:none}aside,button,.badge,footer{display:none}main{border:0;background:white;padding:0}h2{font-size:17pt;margin:20pt 0 8pt}h3{font-size:13pt}h2,h3{break-after:avoid}blockquote,table{break-inside:avoid}a{color:inherit}p,li{orphans:3;widows:3}}
+.flow{display:flex;flex-direction:column;align-items:center;margin:20px auto;max-width:570px;text-align:center;gap:3px}.flow span{width:100%;padding:10px 15px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--green);font-weight:600}.flow b{color:var(--green);line-height:1.2}@media print{.flow{break-inside:avoid}.flow span{padding:5px}}
+.formula{font:23px Georgia,serif;text-align:center;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:13px;margin:17px 0;color:var(--green)}.note{background:#f5f4ed;border:1px solid var(--line);border-left:3px solid #879d77;border-radius:6px;padding:13px 15px;margin:18px 0;font-size:14px}.diagram{display:block;width:100%;max-width:640px;margin:20px auto 4px;height:auto}.caption{text-align:center;color:var(--muted);font-size:12px;margin:0 0 18px}@media print{.diagram{max-width:480px;break-inside:avoid}.note{font-size:9.5pt;break-inside:avoid}.formula{font-size:16pt;padding:7px}.caption{font-size:8pt}table{display:table}}
+</style>
+</head>
+<body>
+<header>
+<div class="eyebrow">SEE WROCŁAW · SEMESTR I</div>
+<h1>Radiestezja</h1>
+<p class="subtitle">Wahadło – podstawy fizyczne, rodzaje, metody pracy i prawa radiestezji</p>
+<p class="meta"><strong>Wykładowca:</strong> prof. dr hab. Bogusław Białko</p>
+<p class="meta"><strong>Data zajęć:</strong> 12 grudnia 2026 r.</p>
+<div class="badge">Wykład 3</div><br>
+<button type="button" onclick="window.print()">Drukuj / zapisz jako PDF</button>
+</header>
+<div class="layout"><aside aria-label="Nawigacja">
+<div class="side-title">Radiestezja</div><div class="side-meta">Semestr I · SEE Wrocław</div>
+<nav aria-label="Wykłady"><div class="nav-label">WYKŁADY</div>
+<a href="radiestezja-20-09-2026.html">1. 20 września 2026 r.</a>
+<a href="radiestezja-21-11-2026.html">2. 21 listopada 2026 r.</a>
+<a class="current" aria-current="page" href="#poczatek">3. 12 grudnia 2026 r.</a></nav>
+<a class="back" href="https://notatki-see.github.io/wyklady/">← Główny spis wykładów</a>
+<nav aria-label="Spis treści wykładu"><div class="nav-label">W TYM WYKŁADZIE</div>
+<a href="#sekcja-1">1. Trzy główne obszary wykładu</a>
+<a href="#sekcja-2">2. Fizyczne podstawy ruchu wahadła</a>
+<a href="#sekcja-3">3. Długość, kształt, kolor i masa – dobór wahadła</a>
+<a href="#sekcja-4">4. Wahadło neutralne i anizotropia drewna</a>
+<a href="#sekcja-5">5. Rodzaje wahadeł i ich zastosowania w tradycji radiestezyjnej</a>
+<a href="#sekcja-6">6. Wahadła egipskie – Karnak, drugi model i Ozyrys</a>
+<a href="#sekcja-7">7. Kolory radiestezyjne jako język umowny</a>
+<a href="#sekcja-8">8. Metoda fizyczna i metoda mentalna – porównanie</a>
+<a href="#sekcja-9">9. Jak prawidłowo formułować pytania mentalne?</a>
+<a href="#sekcja-10">10. Cztery etapy metody mentalnej</a>
+<a href="#sekcja-11">11. Konwencja „tak” i „nie” – ćwiczenia w parach</a>
+<a href="#sekcja-12">12. Koncentracja, samoobserwacja i granice etyczne</a>
+<a href="#sekcja-13">13. Prawo cienia radiestezyjnego</a>
+<a href="#sekcja-14">14. Prawo sympatii – relacja pomiędzy obiektami</a>
+<a href="#sekcja-15">15. Od przymusu do świadomego wyboru</a>
+<a href="#sekcja-16">16. Uzupełnienie dydaktyczne – dziennik ćwiczeń i próba ślepa</a>
+<a href="#sekcja-17">17. Podsumowanie do nauki</a>
+<a href="#sekcja-18">18. Pytania kontrolne do zaliczenia</a></nav></aside>
+<main id="poczatek"><p class="intro"><strong>Cel zajęć:</strong> usystematyzowanie wiedzy o mechanice i budowie wahadeł, poznanie metody mentalnej, zasad zadawania pytań oraz prawa cienia i prawa sympatii. Opracowanie zachowuje tok wykładu, a uzupełnienia dydaktyczne i uwagi metodologiczne zostały odróżnione od przedstawianych koncepcji.</p>
+<h2 id="sekcja-1">1. Trzy główne obszary wykładu</h2>
+<p>Po pierwszych zajęciach praktycznych oraz omówieniu percepcji i roli układu nerwowego profesor porządkuje wiedzę o wahadle. Wykład obejmuje trzy obszary: <strong>mechanikę ruchu wahadła, przegląd narzędzi radiestezyjnych oraz metody pracy</strong>. Na końcu wprowadza dwa prawa stosowane w tradycji radiestezyjnej: prawo cienia i prawo sympatii.</p>
+<p>Punktem wyjścia jest stwierdzenie, że wahadło pozostaje zwykłym przedmiotem materialnym zawieszonym na nitce. W ujęciu wykładowcy zadaniem osoby ćwiczącej jest obserwowanie jego ruchu i uczenie się rozróżniania spontanicznych reakcji własnego ciała od ruchów wywołanych celowo lub przez oczekiwanie.</p>
+<blockquote><p><strong>Myśl przewodnia:</strong> wahadło ma ułatwiać pracę, a nie być jej celem. Ważniejsze od posiadania wyszukanego sprzętu jest zrozumienie, w jaki sposób powstaje ruch i co rzeczywiście można z niego wnioskować.</p></blockquote>
+<h2 id="sekcja-2">2. Fizyczne podstawy ruchu wahadła</h2>
+<p>W stanie spoczynku wahadło ustawia się tak, aby środek masy znajdował się możliwie najniżej pod punktem zawieszenia. Działają na nie przede wszystkim siła ciężkości i siła napięcia nitki. Jeżeli nie ma początkowego ruchu ani siły wytrącającej układ z równowagi, wahadło pozostaje nieruchome.</p>
+<p>Profesor wskazuje dwa proste sposoby wprawienia wahadła w ruch: bezpośrednie działanie siłą na ciężarek albo poruszenie punktem jego zawieszenia. W pracy z wahadłem trzymanym w ręce nawet bardzo małe ruchy palców mogą przenieść energię na ciężarek i wytworzyć dobrze widoczne wychylenia. Wykładowca podkreśla, że fizyczny ruch nie wymaga przyjęcia istnienia tajemniczych sił.</p>
+<div class="formula">E<sub>p</sub> = m · g · h</div>
+<p>Energia potencjalna grawitacji zależy od masy <em>m</em>, przyspieszenia ziemskiego <em>g</em> oraz wysokości <em>h</em> względem przyjętego poziomu odniesienia. Podniesienie ciężarka zwiększa jego energię potencjalną. Przy swobodnym ruchu bez dalszego pobudzania tarcie i opór powietrza stopniowo wygaszają drgania.</p>
+<h3>Ruch oscylacyjny i kołowy</h3>
+<p>W ruchu wahadłowym ciężarek przemieszcza się naprzemiennie na obie strony położenia równowagi. Gdy porusza się po okręgu, nitka może tworzyć powierzchnię stożka. Profesor przywołuje w tym kontekście siłę odśrodkową, zapisywaną jako <em>mω²r</em>.</p>
+<svg class="diagram" viewBox="0 0 640 245" role="img" aria-label="Schemat wahadła: położenie równowagi, wychylenie i ruch kołowy" xmlns="http://www.w3.org/2000/svg">
+<g stroke="#36583e" stroke-width="2.5" fill="none"><path d="M52 30H220 M136 30V166"/><path d="M136 30L215 140" stroke-dasharray="5 5"/><path d="M136 30L57 140" stroke-dasharray="5 5"/><path d="M57 140Q136 195 215 140" stroke="#879d77"/><path d="M390 30H558 M474 30V160" stroke-dasharray="5 5"/><path d="M474 30L552 155"/><ellipse cx="474" cy="155" rx="78" ry="25" stroke="#879d77"/><path d="M552 155l-10 -9m10 9l-13 3"/></g><g fill="#36583e"><circle cx="136" cy="30" r="4"/><circle cx="136" cy="166" r="11"/><circle cx="57" cy="140" r="8" opacity=".55"/><circle cx="215" cy="140" r="8" opacity=".55"/><circle cx="474" cy="30" r="4"/><circle cx="552" cy="155" r="11"/></g><g font-size="14" fill="#343b32" text-anchor="middle"><text x="136" y="210">Ruch oscylacyjny</text><text x="136" y="229">najniższe położenie pośrodku</text><text x="474" y="210">Ruch kołowy</text><text x="474" y="229">wahadło stożkowe</text></g></svg>
+<p class="caption">Schemat dydaktyczny – nie odwzorowuje skali ani konkretnych wymiarów narzędzi.</p>
+<div class="note"><strong>Uzupełnienie fizyczne.</strong> W opisie ruchu po okręgu w układzie inercjalnym <em>mω²r</em> określa wartość siły dośrodkowej; w układzie obracającym się można mówić o pozornej sile odśrodkowej. Dla małych wychyleń idealnego wahadła okres wynosi w przybliżeniu T = 2π√(L/g). Zwiększając długość L, wydłużamy okres drgań. Masa nie zmienia tego idealnego okresu, ale w rzeczywistym wahadle trzymanym w ręce wpływa na bezwładność, potrzebną siłę i wygodę pracy.</div>
+<h2 id="sekcja-3">3. Długość, kształt, kolor i masa – dobór wahadła</h2>
+<p>Profesor wyróżnia cztery podstawowe parametry narzędzia. Nie każdy z nich ma jednakowe znaczenie mechaniczne.</p>
+<table><thead><tr><th>Parametr</th><th>Znaczenie w pracy</th><th>Wskazówka wykładowcy</th></tr></thead><tbody>
+<tr><td><strong>Długość zawieszenia</strong></td><td>Wpływa na dynamikę ruchu, okres i sposób pobudzania wahadła.</td><td>Ustalać długość własną i sprawdzać ją ponownie przed ważniejszymi ćwiczeniami.</td></tr>
+<tr><td><strong>Kształt</strong></td><td>Ważna jest przede wszystkim symetria względem osi zawieszenia oraz prawidłowe rozłożenie masy.</td><td>Kula, stożek, walec i inne bryły osiowo symetryczne mogą być użyteczne; ostry koniec ułatwia śledzenie drobnych zmian położenia.</td></tr>
+<tr><td><strong>Kolor</strong></td><td>Nie jest podstawowym parametrem mechanicznym; wygląd może natomiast odwracać uwagę operatora.</td><td>Preferować naturalny kolor materiału lub neutralny wizualnie wygląd, np. czarny, jeśli sprzyja skupieniu.</td></tr>
+<tr><td><strong>Masa</strong></td><td>Wpływa na bezwładność, odczuwalne obciążenie i czytelność ruchu.</td><td>Dobierać do własnej wygody. W razie potrzeby porównać lżejsze i cięższe wahadło.</td></tr>
+</tbody></table>
+<h3>Długość własna</h3>
+<p>W terminologii zajęć jest to długość nitki, przy której dana osoba obserwuje najbardziej czytelny ruch. Może się zmieniać i nie jest według profesora przypisana do wzrostu, wieku, płci ani siły mięśni. W pierwszym wykładzie ustalaliśmy ją przez stopniową zmianę długości nitki nad mniej dominującą dłonią i obserwację amplitudy.</p>
+<p>Podczas pracy warto schować wolny koniec nitki w dłoni, tak by nie zwisał i nie zakłócał ruchu ani koncentracji. Jeżeli ruch jest słabo widoczny, przed zmianą techniki można sprawdzić długość i masę narzędzia. Profesor proponuje eksperymentalne dodanie niewielkiego obciążenia, np. plasteliny; należy zachować możliwie symetryczne rozłożenie masy.</p>
+<blockquote><p><strong>W praktyce:</strong> dobór sprzętu zaczyna się od komfortu i czytelności ruchu, nie od przekonania, że droższy lub bardziej skomplikowany przedmiot będzie lepszy.</p></blockquote>
+<h2 id="sekcja-4">4. Wahadło neutralne i anizotropia drewna</h2>
+<p>Najprostszym narzędziem jest <strong>wahadło neutralne</strong>, często drewniana kulka na nitce. Może służyć do nauki ruchów, obserwowania zmian amplitudy i pracy z własną konwencją. W pierwszych ćwiczeniach wystarczy nawet samodzielnie wykonany ciężarek.</p>
+<p>Przy okazji omawiania drewnianych wahadeł profesor wprowadza pojęcie <strong>anizotropii</strong>, czyli zależności właściwości materiału od kierunku. Drewno ma inną strukturę wzdłuż włókien i w poprzek nich; od kierunku zależą m.in. transport wilgoci, pęcznienie i kurczenie się.</p>
+<p>Wykładowca opisuje sposób wykonywania wahadła z dwóch kawałków drewna: rozcięcie materiału, obrócenie jednej części o 180°, sklejenie i dopiero później uformowanie kuli. Intencją takiego zabiegu jest ograniczenie kierunkowych odkształceń i zachowanie możliwie symetrycznego kształtu.</p>
+<div class="note"><strong>Uwaga materiałoznawcza.</strong> Sklejanie może ograniczyć niektóre odkształcenia, lecz nie gwarantuje całkowitej izotropii drewna. Określenie „neutralne” jest tutaj nazwą rodzaju narzędzia, a nie certyfikatem jego właściwości pomiarowych.</div>
+<h2 id="sekcja-5">5. Rodzaje wahadeł i ich zastosowania w tradycji radiestezyjnej</h2>
+<p>Profesor przedstawia kilka modeli, od prostych po wyposażone w ruchome części, komory lub podziałki. Narzędzia specjalistyczne mogą ułatwiać obserwowanie drobnych wychyleń oraz przechodzenie między ustawieniami stosowanymi w danej konwencji radiestezyjnej. Złożoność konstrukcji nie jest równoznaczna z potwierdzoną trafnością rozpoznania.</p>
+<table><thead><tr><th>Rodzaj</th><th>Budowa</th><th>Zastosowanie omawiane na zajęciach</th></tr></thead><tbody>
+<tr><td>Neutralne</td><td>Prosty ciężarek, często drewniana kula.</td><td>Podstawowe ćwiczenia, nauka obserwacji, praca z różnymi konwencjami.</td></tr>
+<tr><td>Precyzyjne, ostro zakończone</td><td>Symetryczny korpus z wyraźnym czubkiem.</td><td>Obserwowanie niewielkich zmian kierunku nad skalą, biometrem lub innym wskaźnikiem.</td></tr>
+<tr><td>Na świadka</td><td>Rozkręcany korpus z komorą na próbkę, zwaną świadkiem.</td><td>Ćwiczenia prawa sympatii i tradycyjnej interpretacji relacji między obiektami.</td></tr>
+<tr><td>Z fikcyjnym stożkiem</td><td>Wydłużony korpus z ostrym końcem i przesuwaną płytką.</td><td>Zmiana położenia płytki i umownego kąta stożka pozwala przechodzić między ustawieniami określanymi jako kolory radiestezyjne.</td></tr>
+<tr><td>Detektor podczerwieni i ultrafioletu</td><td>Wieloboczny korpus, oznaczenia kolorów, ruchomy pierścień i różne długości zawieszenia.</td><td>Specjalistyczne ustawienia w konwencji radiestezyjnej. Nazwa nie oznacza, że jest to fizyczny miernik UV lub IR.</td></tr>
+<tr><td>Z pamięcią</td><td>Komora umożliwiająca umieszczenie materiału; konstrukcja zbliżona do wahadła na świadka.</td><td>Praca z próbkami zgodnie z koncepcjami radiestezyjnymi.</td></tr>
+<tr><td>Z regulacją mikrometryczną</td><td>Dwie części przemieszczane względem siebie za pomocą precyzyjnego gwintu; oznaczenia na obwodzie.</td><td>Szybka zmiana położenia części i ustawień kolorystycznych.</td></tr>
+<tr><td>Uniwersalne</td><td>Kula osadzona w pałąku, z możliwością zmiany punktu zawieszenia.</td><td>Praca w ustawieniu neutralnym lub w wybranych ustawieniach radiestezyjnych.</td></tr>
+</tbody></table>
+<h3>Wahadło na świadka i wahadło z pamięcią – znaczenie materiału</h3>
+<p>Wybór materiału ma praktyczne konsekwencje. Drewno może chłonąć ciecz i pęcznieć, dlatego nie nadaje się do bezpośredniego wlewania płynnych próbek do nieuszczelnionej komory. Wykładowca wskazuje konstrukcje szklane lub metalowe jako bardziej odpowiednie do takich zastosowań, o ile komora jest szczelna i materiał zgodny z próbką.</p>
+<h3>Regulacja mechaniczna</h3>
+<p>Skok gwintu określa odległość osiowego przesunięcia przy jednym pełnym obrocie śruby (dla gwintu jednozwojnego). W wahadłach regulowanych przesunięcie elementu zmienia geometrię układu i może zmieniać położenie środka masy. Ułatwia to powrót do określonych ustawień mechanicznych.</p>
+<div class="note"><strong>Granice interpretacji.</strong> Komora, kolor, gwint ani zmiana środka masy nie są same w sobie dowodem zdolności wykrywania składu chemicznego, promieniowania lub stanu zdrowia. W transkrypcji nie wszystkie nazwy pokazanych modeli są czytelne, dlatego niektóre opisano według ich konstrukcji, bez dopisywania producentów ani nazw własnych.</div>
+<h2 id="sekcja-6">6. Wahadła egipskie – Karnak, drugi model i Ozyrys</h2>
+<p>Wykładowca omawia trzy modele zaliczane do tzw. wahadeł egipskich. W tej części podkreśla znaczenie proporcji, materiału i masy oraz przedstawia tradycyjne zastosowania tych narzędzi.</p>
+<table><thead><tr><th>Model</th><th>Charakterystyka w wykładzie</th></tr></thead><tbody>
+<tr><td><strong>Karnak</strong></td><td>Model często wykorzystywany do pracy mentalnej. Według profesora pierwowzór wykonany był z piaskowca. Współczesne wersje mogą być drewniane lub metalowe; przy tych samych wymiarach różnią się masą ze względu na gęstość materiału.</td></tr>
+<tr><td><strong>Drugi model egipski</strong></td><td>Charakterystyczne podcięcia i ostro zakończony korpus ułatwiający obserwację ruchu. Nazwa modelu nie została jednoznacznie rozpoznana w zapisie.</td></tr>
+<tr><td><strong>Ozyrys</strong></td><td>Konstrukcja segmentowa, rozkręcana. Profesor opisuje go jako silny emiter tzw. zieleni negatywnej i nie zaleca jego noszenia przy sobie ani stosowania przez początkujących. Szczegóły omawianej koncepcji pozostawia do radiestezji terapeutycznej.</td></tr>
+</tbody></table>
+<p>W opisie Karnaka pojawia się zależność między masą, objętością i gęstością materiału: <strong>m = ρ · V</strong>. Przedmiot o tych samych wymiarach wykonany z cięższego materiału będzie miał większą masę. Sam kształt nie pozwala więc przewidzieć, jak wygodnie będzie się pracowało danym egzemplarzem.</p>
+<div class="note"><strong>Rozróżnienie.</strong> Opis Ozyrysa, zieleni negatywnej oraz przypisywanych im efektów stanowi element nauczanej tradycji. Nie ma w transkrypcji kontrolowanego pomiaru potwierdzającego emisję takiego promieniowania lub jego szkodliwość. Jeżeli używanie dowolnego narzędzia wywołuje dyskomfort, warto przerwać ćwiczenie, nie przypisując automatycznie objawu jednej przyczynie.</div>
+<h2 id="sekcja-7">7. Kolory radiestezyjne jako język umowny</h2>
+<p>Profesor wprowadza kolory radiestezyjne jako sposób nazywania i porównywania interpretacji. Dwie osoby mogą przypisywać tej samej kategorii odmienne ruchy wahadła, dlatego wspólna nazwa ma umożliwiać komunikowanie się mimo indywidualnych reakcji.</p>
+<p>W omawianych konstrukcjach przejście między kolorami może polegać na zmianie długości zawieszenia, przesunięciu pierścienia, obrocie części korpusu lub zmianie miejsca zaczepienia. Wykładowca zapowiada szczegółowe omówienie tej tematyki w późniejszym toku nauki.</p>
+<p>Jako przykład konwencji profesor przywołuje przypisanie zieleni do układu oddechowego. Jest to przykład z radiestezji terapeutycznej, a nie ustalona fizjologiczna metoda oceny funkcjonowania płuc. Nie należy traktować ruchu albo bezruchu wahadła jako rozpoznania choroby.</p>
+<blockquote><p><strong>Do zapamiętania:</strong> kolor radiestezyjny w tym ujęciu jest kategorią umowną. Nie należy go automatycznie utożsamiać z barwą światła o określonej długości fali ani z obiektywnie wykrytą aurą.</p></blockquote>
+<h2 id="sekcja-8">8. Metoda fizyczna i metoda mentalna – porównanie</h2>
+<p>Wykład rozróżnia dwa podstawowe sposoby pracy. Metodą fizyczną studenci posługiwali się podczas wcześniejszych zajęć; obecnie dołączają metodę mentalną.</p>
+<table><thead><tr><th>Kryterium</th><th>Metoda fizyczna</th><th>Metoda mentalna</th></tr></thead><tbody>
+<tr><td>Punkt wyjścia</td><td>Obserwacja tego, jak zachowuje się wahadło.</td><td>Określony cel i świadomie sformułowane pytanie.</td></tr>
+<tr><td>Uwaga</td><td>Na widocznych cechach ruchu, bez przewidywania wyniku.</td><td>Na zagadnieniu, którego dotyczy pytanie, bez wymuszania odpowiedzi.</td></tr>
+<tr><td>Rola myśli</td><td>Ograniczenie oczekiwań i niepotrzebnych rozważań.</td><td>Celowe ukierunkowanie myśli i wyciszenie rozpraszaczy.</td></tr>
+<tr><td>Interpretacja</td><td>Kierunek, amplituda, prędkość, zmiana ruchu lub bezruch.</td><td>Odczyt według wcześniej przyjętej konwencji „tak / nie”.</td></tr>
+<tr><td>Trudności</td><td>Nieświadome dopasowanie obserwacji do oczekiwań.</td><td>Niejednoznaczne pytania, sugestia, emocje i nadinterpretacja.</td></tr>
+</tbody></table>
+<h3>Metoda fizyczna – obserwacja bez oczekiwań</h3>
+<p>Choć wydaje się prosta, profesor uważa ją za wymagającą dużej praktyki. Nie chodzi wyłącznie o niewykonywanie świadomego ruchu ręką. Należy również ograniczać przewidywania dotyczące tego, w którą stronę i jak mocno wahadło powinno się poruszać. Opisujemy najpierw to, co rzeczywiście widzimy.</p>
+<p>Przykład zapisu: „ruch kołowy zgodny z ruchem wskazówek zegara, amplituda stopniowo malejąca”. To opis obserwacji, w odróżnieniu od zdania „wynik jest pozytywny”, które stanowi już interpretację.</p>
+<div class="note"><strong>Uzupełnienie metodologiczne.</strong> Obie techniki są podatne na efekt ideomotoryczny: myśli, przewidywania i wyobrażenia mogą powodować mimowolne ruchy mięśni. Rzetelny opis ruchu nie dowodzi jeszcze trafnego wykrycia zewnętrznego bodźca.</div>
+<h2 id="sekcja-9">9. Jak prawidłowo formułować pytania mentalne?</h2>
+<p>Profesor zwraca uwagę, że pozornie oczywiste pytania często zawierają ukryte założenia lub mają więcej niż jedno znaczenie. W metodzie mentalnej pytanie powinno być <strong>krótkie, jasne, precyzyjne i umożliwiać odpowiedź „tak” albo „nie”</strong>. Dodatkowo należy unikać sugestii oraz przedwczesnego osądzania.</p>
+<table><thead><tr><th>Nieprecyzyjne pytanie</th><th>Na czym polega trudność?</th><th>Przykład poprawnego sformułowania do ćwiczeń</th></tr></thead><tbody>
+<tr><td>Czy to mi służy?</td><td>Nie określa, czym jest „to” i co oznacza „służy”.</td><td>Czy w tym zamkniętym pudełku znajduje się drewniany klocek?</td></tr>
+<tr><td>Czy ma na imię Adam?</td><td>Imię urzędowe i imię używane w kontaktach mogą być różne.</td><td>Czy w dokumencie tej osoby widnieje imię Adam? (wyłącznie za jej zgodą)</td></tr>
+<tr><td>Czy skręcić w lewo, czy w prawo?</td><td>Dwie alternatywy nie tworzą pytania rozstrzyganego przez „tak” albo „nie”.</td><td>Czy zaznaczona na planie trasa skręca w lewo?</td></tr>
+<tr><td>Kiedy to się wydarzyło?</td><td>Odpowiedź wymaga daty lub czasu.</td><td>Czy zdarzenie miało miejsce w poniedziałek?</td></tr>
+<tr><td>Czy już przestałeś robić coś niewłaściwego?</td><td>Pytanie sugeruje, że wcześniej miało to miejsce; obie odpowiedzi mogą utrwalać fałszywe założenie.</td><td>Formułować neutralne pytania o sprawdzalne fakty, bez oskarżeń.</td></tr>
+</tbody></table>
+<p>Przykłady w ostatniej kolumnie są uzupełnieniem dydaktycznym. Ich zadaniem jest pokazanie konstrukcji pytania, a nie potwierdzenie, że wahadło może udzielić prawdziwej odpowiedzi.</p>
+<h2 id="sekcja-10">10. Cztery etapy metody mentalnej</h2>
+<p>Profesor porządkuje metodę mentalną w czterech krokach. Nie należy rozpoczynać od przypadkowego zadawania pytań, lecz najpierw określić cel i przygotować warunki pracy.</p>
+<div class="flow"><span>1. Orientacja mentalna – po co i czego chcę się dowiedzieć?</span><b>↓</b><span>2. Nastawienie mentalne – wyciszenie i skupienie uwagi</span><b>↓</b><span>3. Konwencja mentalna – co oznaczają poszczególne ruchy?</span><b>↓</b><span>4. Pytanie mentalne – jedno krótkie, jasne pytanie</span><b>↓</b><span>Obserwacja, zapis i późniejsza weryfikacja</span></div>
+<h3>1. Orientacja mentalna</h3><p>Ustalenie celu pracy oraz tego, w jaki sposób będziemy postępować. Profesor odradza bezcelowe używanie wahadła i traktowanie go wyłącznie jako zabawki.</p>
+<h3>2. Nastawienie mentalne</h3><p>Skierowanie uwagi na wybrane zagadnienie. Hałas, rozmowy, pośpiech, napięcie i zmęczenie mogą utrudniać koncentrację. Wyciszenie nie oznacza, że trzeba oczekiwać konkretnej odpowiedzi.</p>
+<h3>3. Konwencja mentalna</h3><p>Przyjęcie zasad interpretacji ruchów przed rozpoczęciem właściwego ćwiczenia. Najlepiej, zdaniem profesora, opierać się na wcześniej zaobserwowanych spontanicznych reakcjach na znane odpowiedzi twierdzące i przeczące.</p>
+<h3>4. Pytanie mentalne</h3><p>Zadanie pytania w myślach stanowi w omawianej procedurze sygnał rozpoczęcia obserwacji. Nie należy zmieniać znaczenia ruchów w trakcie próby tylko dlatego, że wynik nie odpowiada oczekiwaniom.</p>
+<p>Wykładowca zwraca również uwagę na zmęczenie związane z długotrwałą koncentracją. Przywołuje orientacyjną moc cieplną człowieka w spoczynku. Nie należy jednak utożsamiać zmian całkowitego wydatku energetycznego organizmu z energią zużywaną wyłącznie na myślenie.</p>
+<h2 id="sekcja-11">11. Konwencja „tak” i „nie” – ćwiczenia w parach</h2>
+<p>Podczas zajęć studenci wykonywali trzy serie prób. Najpierw poznawali własne reakcje na znane odpowiedzi, później zadawali pytania o nieznane fakty, a na końcu powtarzali doświadczenie po świadomym przygotowaniu mentalnym.</p>
+<h3>Ćwiczenie 1. Rozpoznawanie własnej konwencji</h3>
+<ol><li>Dobierzcie się w pary i uzgodnijcie temat, na który obie osoby mogą swobodnie odpowiadać.</li><li>Ustalcie prosty fakt, np. jakiego koloru ubranie ma partner.</li><li>Osoba badająca trzyma wahadło na swojej długości własnej nad dłonią partnera, bez dotykania.</li><li>Zadaje w myślach pytanie, na które zna odpowiedź twierdzącą, a następnie pytanie o fakt, którego odpowiedź jest przecząca.</li><li>Obserwuje ruch, zapisuje kierunek, rodzaj i ewentualny bezruch. Następnie uczestnicy zamieniają się rolami.</li></ol>
+<p>Nie istnieje jedna obowiązkowa konwencja. Jedna osoba może odczytywać ruch kołowy w prawo jako „tak”, a inna jako „nie”. Również ruch pionowy lub poziomy może mieć znaczenie przyjęte przez operatora.</p>
+<h3>Ćwiczenie 2. Pytanie o nieznany fakt</h3><p>Po ustaleniu tematu zadajemy pytanie dotyczące partnera, którego odpowiedzi nie znamy. Zapisujemy interpretację przed jej ujawnieniem i porównujemy ją z faktyczną odpowiedzią. Przykładowe bezpieczne tematy to hobby, posiadanie zwierzęcia lub upodobania dotyczące kolorów.</p>
+<h3>Ćwiczenie 3. Powtórzenie z przygotowaniem mentalnym</h3><p>Powtarzamy próbę, tym razem w świadomie ustalonych warunkach: cel, skupienie, konwencja, pytanie. Porównujemy przebieg obu prób i zwracamy uwagę na wpływ rozproszenia. W trakcie zajęć obserwowano zarówno trafienia, jak i błędne lub niejasne odpowiedzi; nie przedstawiono wyników pozwalających obliczyć ogólną skuteczność.</p>
+<blockquote><p>Interpretujemy ruch według konwencji osoby trzymającej wahadło, nie według konwencji badanego partnera. Jeśli ruch jest nieczytelny, zapisujemy brak jednoznacznej odpowiedzi zamiast wymuszać wynik.</p></blockquote>
+<div class="note"><strong>Dlaczego zaczynamy od znanych odpowiedzi?</strong> Pozwala to obserwować własne reakcje, ale nie jest testem zdolności uzyskiwania nieznanych informacji. Do tego potrzebne są niezależne, kontrolowane próby.</div>
+<h2 id="sekcja-12">12. Koncentracja, samoobserwacja i granice etyczne</h2>
+<p>Profesor zachęca, aby poznawać warunki, w których czujemy się dobrze i łatwo się skupiamy. Proponuje prowadzenie notatnika samopoczucia: zapisywanie okoliczności towarzyszących zmęczeniu, bólowi głowy lub dyskomfortowi, z uwzględnieniem dźwięku, światła, zapachów, otoczenia i własnego stanu.</p>
+<p>Osobiste doświadczenie wykładowcy z odsłuchem sygnałów testowych służy jako ilustracja tego, jak długotrwały wysiłek uwagi i indywidualna wrażliwość mogą wiązać się z dyskomfortem. Zachęca on również do stosowania prób ślepych, w których obserwator nie wie, z jakim wariantem ma do czynienia.</p>
+<p>W pracy z innymi ludźmi należy szanować ich granice. Zgoda na ćwiczenie nie oznacza zgody na wszystkie możliwe pytania. Temat powinien być zaakceptowany przez obie strony; pytania intymne, oceniające lub naruszające prywatność nie należą do ćwiczeń.</p>
+<p>Wykładowca porusza także mechanizm wyparcia oraz wpływ emocjonalnej więzi na interpretację. Ostrzega przed stronniczością podczas pracy z samym sobą lub bliskimi osobami. Z metodologicznego punktu widzenia niejasny ruch nie jest jednak informacją o ukrytej chorobie lub wypieranej prawdzie – może mieć wiele przyczyn.</p>
+<div class="note"><strong>Granica zdrowotna.</strong> Wahadło nie jest zweryfikowanym narzędziem diagnostycznym. Nie należy na jego podstawie rozpoznawać ani wykluczać chorób, zmieniać leków lub przekazywać komuś niepotwierdzonej diagnozy.</div>
+<h2 id="sekcja-13">13. Prawo cienia radiestezyjnego</h2>
+<p>Według tradycyjnej koncepcji przedstawionej na wykładzie każdy obiekt materialny ma pozostawiać po sobie tzw. <strong>cień radiestezyjny</strong>, który może wpływać na późniejszą interpretację ruchu wahadła w tym samym miejscu.</p>
+<p>Profesor podaje przykład deski, na której wcześniej długo leżał metalowy nóż, a następnie umieszczono sałatę. W ramach omawianej koncepcji ewentualne wskazanie metalu miałoby dotyczyć śladu wcześniejszego przedmiotu, a niekoniecznie samej żywności. Dlatego zwraca uwagę na przygotowanie podłoża i przedmiotu przed ćwiczeniem.</p>
+<h3>Tradycyjna neutralizacja</h3>
+<p>Wykładowca wymienia opłukanie przedmiotu bieżącą wodą, o ile jest to bezpieczne dla materiału, lub odłożenie go w miejsce uważane w tej tradycji za neutralne, np. na naturalny kamień albo w nasłonecznionym miejscu. Są to czynności omawiane w ramach tzw. higieny radiestezyjnej.</p>
+<div class="note"><strong>Uwaga metodologiczna.</strong> Istnienie cienia radiestezyjnego i jego neutralizacji w opisanym znaczeniu nie zostało w wykładzie potwierdzone niezależnym pomiarem. Fizyczne pozostałości materiału, zanieczyszczenia i kontekst psychologiczny są odrębnymi zjawiskami. Zawartość metali ciężkich w żywności ocenia się metodami analitycznymi, a nie wahadłem; spłukanie wodą czy odłożenie na kamień nie zapewnia usunięcia takich zanieczyszczeń.</div>
+<h2 id="sekcja-14">14. Prawo sympatii – relacja pomiędzy obiektami</h2>
+<p>Drugie omawiane prawo dotyczy w ujęciu radiestezyjnym związku pomiędzy dwoma obiektami. Profesor wskazuje, że niektórzy operatorzy interpretują oscylację wzdłuż linii łączącej obiekty jako istnienie relacji, a ruch poprzeczny jako jej brak. Nie jest to jednak uniwersalny kod – należy obserwować własną konwencję.</p>
+<svg class="diagram" viewBox="0 0 640 245" role="img" aria-label="Prawo sympatii: ruch wzdłuż osi łączącej dwa obiekty i ruch poprzeczny, schemat umowny" xmlns="http://www.w3.org/2000/svg"><g fill="#eef2e7" stroke="#879d77" stroke-width="1.5"><rect x="25" y="25" width="285" height="170" rx="12"/><rect x="330" y="25" width="285" height="170" rx="12"/><circle cx="70" cy="105" r="24"/><circle cx="265" cy="105" r="24"/><circle cx="375" cy="105" r="24"/><circle cx="570" cy="105" r="24"/></g><g stroke="#879d77" stroke-dasharray="5 5" stroke-width="2"><path d="M94 105H241"/><path d="M399 105H546"/></g><g stroke="#36583e" stroke-width="3" fill="none"><path d="M130 105H205m-75 0l10 -7m-10 7l10 7m65 -7l-10 -7m10 7l-10 7"/><path d="M472.5 65V145m0 -80l-7 10m7 -10l7 10m-7 70l-7 -10m7 10l7 -10"/></g><g font-size="15" fill="#343b32" text-anchor="middle"><text x="70" y="110">A</text><text x="265" y="110">B</text><text x="375" y="110">A</text><text x="570" y="110">B</text><text x="167" y="220">Ruch łączący</text><text x="472" y="220">Ruch przecinający</text></g></svg>
+<p class="caption">Uproszczony schemat konwencji opisanej podczas wykładu, nie schemat potwierdzonego pomiaru fizycznego.</p>
+<h3>Kierunek relacji – od prawej do lewej</h3>
+<p>W konwencji profesora, patrząc z perspektywy osoby trzymającej wahadło, relację odczytuje się od obiektu po prawej stronie ku obiektowi po lewej. Zamiana stron ma zatem zmieniać znaczenie badanego związku.</p>
+<table><thead><tr><th>Po lewej stronie</th><th>Pośrodku</th><th>Po prawej stronie</th><th>Interpretowane zagadnienie</th></tr></thead><tbody><tr><td>Dłoń osoby</td><td>Wahadło</td><td>Produkt</td><td>Jak produkt oddziałuje na osobę?</td></tr><tr><td>Produkt</td><td>Wahadło</td><td>Dłoń osoby</td><td>Jaka jest relacja osoby do produktu (np. upodobanie)?</td></tr></tbody></table>
+<p>Przykład wykładowcy dotyczy słodyczy: możemy bardzo je lubić, a jednocześnie wiedzieć, że nadmiar nie jest dla nas korzystny. W tym sensie profesor rozróżnia <strong>preferencję emocjonalną od rzeczywistej korzyści dla organizmu</strong>.</p>
+<p>W ramach ćwiczenia prawa sympatii można stosować metodę fizyczną (obserwacja ruchu) lub mentalną (sprecyzowanie pytania). Wykładowca podkreśla także zasadę „tu i teraz”: w jego ujęciu wyniku nie należy automatycznie uogólniać na przyszłość.</p>
+<div class="note"><strong>Bezpieczne zastosowanie dydaktyczne.</strong> Można ćwiczyć na neutralnych przedmiotach i porównywać obserwacje ze znanymi preferencjami. Prawo sympatii nie jest zweryfikowaną metodą badania nietolerancji, alergii, poziomu glukozy czy wartości odżywczej. Decyzje o diecie i leczeniu powinny wynikać z rzeczywistego stanu zdrowia oraz sprawdzonych metod oceny, a nie wskazania wahadła.</div>
+<h2 id="sekcja-15">15. Od przymusu do świadomego wyboru</h2>
+<p>W końcowej części profesor zwraca uwagę na psychologiczny aspekt zmiany przyzwyczajeń. Jeżeli wiemy z niezależnych źródeł, że jakieś zachowanie nam nie służy, skuteczniejszą drogą może być praca nad motywacją i stosunkiem do tego zachowania, zamiast ciągłego powtarzania sobie zakazu.</p>
+<p>W tym kontekście pojawia się rozróżnienie: <strong>„nie mogę” a „nie chcę”</strong>. Pierwsze może wiązać się z poczuciem narzuconego ograniczenia, drugie z własną decyzją. Podobnie wykonywanie czynności dlatego, że ją lubimy lub dostrzegamy jej wartość, różni się od wykonywania jej wyłącznie z obowiązku.</p>
+<p>Wątek ten łączy wykład z samoświadomością, świadomym kształtowaniem nawyków i psychologią motywacji. Można go wykorzystać niezależnie od praktyk radiestezyjnych, pamiętając, że zmiana nawyku nie zawsze jest natychmiastowa i nie musi opierać się na sile woli.</p>
+<h2 id="sekcja-16">16. Uzupełnienie dydaktyczne – dziennik ćwiczeń i próba ślepa</h2>
+<p>W nawiązaniu do przywoływanych przez profesora prób ślepych warto oddzielać obserwację ruchu od interpretacji i wyniku rzeczywistego. Poniższe propozycje są dodatkowym materiałem do samodzielnej nauki, a nie dosłownym protokołem z wykładu.</p>
+<table><thead><tr><th>Próba</th><th>Warunki i długość nitki</th><th>Ruch wahadła</th><th>Interpretacja przed ujawnieniem</th><th>Fakt / zgodność</th></tr></thead><tbody><tr><td>1</td><td>…</td><td>…</td><td>…</td><td>…</td></tr><tr><td>2</td><td>…</td><td>…</td><td>…</td><td>…</td></tr><tr><td>3</td><td>…</td><td>…</td><td>…</td><td>…</td></tr></tbody></table>
+<p>Przykładowa próba: druga osoba losowo wkłada do nieprzezroczystego, identycznie wyglądającego pojemnika klocek albo pozostawia go pustym. Osoba ćwicząca nie zna wyniku. Pytanie, konwencję oraz liczbę prób ustalamy przed rozpoczęciem. Odpowiedzi zapisujemy bez poprawiania, uwzględniamy także nieczytelne ruchy i ujawniamy wyniki dopiero na końcu. Należy wykluczyć wskazówki wzrokowe, dźwiękowe lub dotykowe.</p>
+<p>W serii prób z dwiema równie prawdopodobnymi odpowiedziami losowe zgadywanie daje średnio około 50% trafień. Pojedyncze trafienie, a nawet krótka seria trafień, nie wystarczają do potwierdzenia skuteczności metody. Takie ćwiczenie pozwala uczyć się rzetelnej obserwacji, niezależnie od uzyskanego rezultatu.</p>
+<h2 id="sekcja-17">17. Podsumowanie do nauki</h2>
+<ul><li><strong>Mechanika:</strong> ruch wahadła wynika z oddziaływania sił i ruchu punktu zawieszenia; położenie równowagi odpowiada minimum energii potencjalnej.</li><li><strong>Dobór:</strong> długość własna, masa, symetria i czytelność ruchu mają znaczenie praktyczne; kolor to przede wszystkim kwestia odbioru i konwencji.</li><li><strong>Narzędzia:</strong> proste wahadło wystarcza do ćwiczeń podstawowych; modele specjalistyczne różnią się budową i sposobem regulacji.</li><li><strong>Anizotropia:</strong> właściwości drewna zależą od kierunku.</li><li><strong>Metoda fizyczna:</strong> obserwacja bez zadawania pytań i bez wymuszania wyniku.</li><li><strong>Metoda mentalna:</strong> orientacja, nastawienie, konwencja, pytanie.</li><li><strong>Pytania:</strong> krótkie, jasne, precyzyjne, rozstrzygalne przez „tak” lub „nie”, bez sugestii.</li><li><strong>Konwencja:</strong> znaczenie ruchów ustala operator; nie jest ona taka sama dla wszystkich.</li><li><strong>Prawo cienia i prawo sympatii:</strong> tradycyjne koncepcje dotyczące pozostawiania śladu i relacji między obiektami.</li><li><strong>Etyka:</strong> zgoda, poszanowanie granic, ostrożność w interpretacji i oddzielanie doświadczenia od diagnozy.</li></ul>
+<p><strong>Słowa kluczowe:</strong> energia potencjalna, oscylacja, długość własna, środek masy, anizotropia, wahadło neutralne, świadek, fikcyjny stożek, Karnak, Ozyrys, kolory radiestezyjne, metoda fizyczna, metoda mentalna, konwencja, prawo cienia, prawo sympatii, efekt ideomotoryczny.</p>
+<h2 id="sekcja-18">18. Pytania kontrolne do zaliczenia</h2>
+<ol><li>Dlaczego nieruchome wahadło zawieszone na nitce pozostaje w najniższym położeniu?</li><li>Jak można wprawić je w ruch? Co oznacza wzór E<sub>p</sub> = mgh?</li><li>Jakie znaczenie mają długość, masa, kształt i kolor wahadła?</li><li>Czym jest długość własna i dlaczego warto ją sprawdzać?</li><li>Na czym polega anizotropia drewna?</li><li>Czym różnią się wahadło neutralne, na świadka, z fikcyjnym stożkiem i uniwersalne?</li><li>Jakie właściwości tradycyjnie przypisuje się Karnakowi i Ozyrysowi?</li><li>Jaką funkcję pełnią kolory radiestezyjne w omawianej konwencji?</li><li>Czym różni się metoda fizyczna od mentalnej?</li><li>Jakie cztery etapy obejmuje metoda mentalna?</li><li>Jakie warunki powinno spełniać pytanie mentalne?</li><li>Dlaczego warto najpierw obserwować własną konwencję na znanych odpowiedziach?</li><li>Jakie znaczenie w pracy mają oczekiwania, koncentracja i emocje?</li><li>Na czym w tradycji radiestezyjnej polega prawo cienia?</li><li>Jak profesor wyjaśnia prawo sympatii oraz kierunek relacji od prawej do lewej?</li><li>Jak odróżnić obserwację ruchu, interpretację i weryfikację wyniku? Po co stosować próbę ślepą?</li><li>Jakie granice etyczne i zdrowotne należy zachować podczas ćwiczeń?</li></ol>
+<p class="intro"><strong>Do samodzielnego powtórzenia:</strong> sprawdzić długość własną, obserwować ruch bez oczekiwania, przećwiczyć formułowanie neutralnych pytań o sprawdzalne fakty i zapisać wyniki niezależnie od tego, czy odpowiadają przewidywaniom.</p>
+</main></div><footer>Droga do zawodu naturoterapeuty · Biblioteka wykładów SEE Wrocław · Semestr I</footer></body></html>
